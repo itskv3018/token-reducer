@@ -1,0 +1,203 @@
+{
+  "name": "token-reducer",
+  "displayName": "Token Reducer - AI Context Optimizer",
+  "description": "Reduces AI token usage by compressing code context intelligently without losing performance or efficiency",
+  "version": "1.0.0",
+  "publisher": "token-reducer",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "AI",
+    "Other",
+    "Formatters"
+  ],
+  "keywords": [
+    "token",
+    "AI",
+    "copilot",
+    "compress",
+    "optimize",
+    "context",
+    "GPT",
+    "LLM"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "tokenReducer.compressSelection",
+        "title": "Token Reducer: Compress Selection for AI",
+        "icon": "$(zap)"
+      },
+      {
+        "command": "tokenReducer.compressFile",
+        "title": "Token Reducer: Compress Entire File for AI",
+        "icon": "$(file-code)"
+      },
+      {
+        "command": "tokenReducer.copyCompressed",
+        "title": "Token Reducer: Copy Compressed to Clipboard",
+        "icon": "$(clippy)"
+      },
+      {
+        "command": "tokenReducer.showTokenCount",
+        "title": "Token Reducer: Show Token Count",
+        "icon": "$(symbol-numeric)"
+      },
+      {
+        "command": "tokenReducer.openSettings",
+        "title": "Token Reducer: Open Settings",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "tokenReducer.showDashboard",
+        "title": "Token Reducer: Show Dashboard",
+        "icon": "$(graph)"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "tokenReducer.compressSelection",
+          "when": "editorHasSelection",
+          "group": "tokenReducer@1"
+        },
+        {
+          "command": "tokenReducer.copyCompressed",
+          "when": "editorHasSelection",
+          "group": "tokenReducer@2"
+        },
+        {
+          "command": "tokenReducer.showTokenCount",
+          "group": "tokenReducer@3"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "tokenReducer.compressFile",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Token Reducer",
+      "properties": {
+        "tokenReducer.compressionLevel": {
+          "type": "string",
+          "default": "medium",
+          "enum": [
+            "light",
+            "medium",
+            "aggressive"
+          ],
+          "enumDescriptions": [
+            "Light: Remove extra whitespace and blank lines only",
+            "Medium: Remove comments, normalize whitespace (recommended)",
+            "Aggressive: Maximum compression, minify identifiers"
+          ],
+          "description": "How aggressively to compress code for AI context"
+        },
+        "tokenReducer.showStatusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show token count in the status bar"
+        },
+        "tokenReducer.autoCompress": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically compress when copying code (Ctrl+C)"
+        },
+        "tokenReducer.preserveDocComments": {
+          "type": "boolean",
+          "default": true,
+          "description": "Keep JSDoc/docstring comments even in aggressive mode"
+        },
+        "tokenReducer.showSavingsNotification": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a notification with token savings after compression"
+        },
+        "tokenReducer.targetModel": {
+          "type": "string",
+          "default": "gpt-4",
+          "enum": [
+            "gpt-3.5-turbo",
+            "gpt-4",
+            "gpt-4o",
+            "claude-3",
+            "gemini-pro",
+            "generic"
+          ],
+          "description": "Target AI model for accurate token estimation"
+        }
+      }
+    },
+    "keybindings": [
+      {
+        "command": "tokenReducer.compressSelection",
+        "key": "ctrl+alt+t",
+        "mac": "cmd+alt+t",
+        "when": "editorTextFocus && editorHasSelection"
+      },
+      {
+        "command": "tokenReducer.copyCompressed",
+        "key": "ctrl+alt+c",
+        "mac": "cmd+alt+c",
+        "when": "editorTextFocus"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tokenReducer",
+          "title": "Token Reducer",
+          "icon": "images/icon-small.svg"
+        }
+      ]
+    },
+    "views": {
+      "tokenReducer": [
+        {
+          "id": "tokenReducer.statsView",
+          "name": "Token Stats",
+          "type": "webview"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "compile:test": "tsc -p ./tsconfig.test.json",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run compile:test",
+    "test": "npx mocha \"out/test/test/standalone.test.js\" --reporter spec",
+    "test:vscode": "node ./out/test/runTest.js",
+    "package": "vsce package",
+    "publish": "vsce publish",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^5.62.0",
+    "@typescript-eslint/parser": "^5.62.0",
+    "@vscode/test-electron": "^2.3.0",
+    "@vscode/vsce": "^2.22.0",
+    "eslint": "^8.57.0",
+    "mocha": "^11.7.5",
+    "typescript": "^5.3.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/token-reducer"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Compiled output
+out/
+
+# VS Code extension package
+*.vsix
+
+# Test artifacts
+.vscode-test/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+
+# TypeScript build info
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
